@@ -23,7 +23,7 @@ public class NewsService {
     private final JournalistService journalistService;
     private final CategoryService categoryService;
 
-    private News findByIdNews(Long id){
+    public News findByIdNews(Long id){
         return newsRepository.findById(id).orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND, "Informação não encontrada."));
     }
 

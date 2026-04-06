@@ -15,7 +15,7 @@ import java.util.List;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Entity(name = "aluno")
+@Entity(name = "journalist")
 public class Journalist {
 
     @Id
