@@ -2,6 +2,7 @@ package br.cefetmg.petshop.service;
 
 import br.cefetmg.petshop.model.Category;
 import br.cefetmg.petshop.model.Journalist;
+import br.cefetmg.petshop.model.dto.CategoryDto;
 import br.cefetmg.petshop.repository.CategoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -16,37 +17,50 @@ public class CategoryService {
 
     private final CategoryRepository categoryRepository;
 
-    public Category findById(Long id){
-        Category category = categoryRepository.findById(id).orElseThrow(
+    public Category findByIdCategory(Long id){
+        return categoryRepository.findById(id).orElseThrow(
                 ()-> new ResponseStatusException(HttpStatus.NOT_FOUND));
-
-        return category;
     }
 
-    public List<Category> findAll(){
-        return categoryRepository.findAll();
+    public CategoryDto findById(Long id){
+        Category category = findByIdCategory(id);
+
+        CategoryDto categoryDto = CategoryDto.builder()
+                .categoryName(category.getCategoryName()).id(category.getId()).build();
+
+        return categoryDto;
     }
 
-    public Category insert(Category category){
-        category.setId(null);
-        Category savedCategory = categoryRepository.save(category);
-
-        return savedCategory;
+    public List<CategoryDto> findAll(){
+        return categoryRepository.findAll().stream().map(
+                category->CategoryDto.builder()
+                        .id(category.getId())
+                        .categoryName(category.getCategoryName())
+                        .build())
+                        .toList();
     }
 
-    public Category update(Long id, Category category){
-        Category newCategory = this.findById(id);
+    public CategoryDto insert(CategoryDto categoryDto){
+        Category category = Category.builder()
+                .categoryName(categoryDto.getCategoryName()).build();
 
-        newCategory.setCategoryName(category.getCategoryName());
-        return categoryRepository.save(newCategory);
+        category = categoryRepository.save(category);
+        categoryDto.setId(category.getId());
 
+        return categoryDto;
+    }
+
+    public CategoryDto update(CategoryDto categoryDto){
+        Category newCategory = findByIdCategory(categoryDto.getId());
+        newCategory.setCategoryName(categoryDto.getCategoryName());
+
+        categoryRepository.save(newCategory);
+
+        return categoryDto;
     }
 
     public void deleteById(Long id){
-        Category category = this.findById(id);
-        if (category == null){
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Não foi encontrado uma categoria com o id: " + id);
-        }
+        Category category = findByIdCategory(id);
 
         categoryRepository.deleteById(id);
     }

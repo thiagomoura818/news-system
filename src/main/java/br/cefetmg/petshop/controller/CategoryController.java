@@ -2,6 +2,7 @@ package br.cefetmg.petshop.controller;
 
 import br.cefetmg.petshop.model.Category;
 import br.cefetmg.petshop.model.Journalist;
+import br.cefetmg.petshop.model.dto.CategoryDto;
 import br.cefetmg.petshop.service.CategoryService;
 import br.cefetmg.petshop.service.JournalistService;
 import jakarta.validation.Valid;
@@ -20,26 +21,26 @@ public class CategoryController {
     private final CategoryService categoryService;
 
     @GetMapping("/{id}")
-    public ResponseEntity<Category> findById(@PathVariable Long id){
-        Category category = categoryService.findById(id);
+    public ResponseEntity<CategoryDto> findById(@PathVariable Long id){
+        CategoryDto category = categoryService.findById(id);
         return ResponseEntity.status(HttpStatus.OK).body(category);
     }
 
     @GetMapping("")
-    public ResponseEntity<List<Category>> findAll(){
-        List<Category> categoryList = categoryService.findAll();
+    public ResponseEntity<List<CategoryDto>> findAll(){
+        List<CategoryDto> categoryList = categoryService.findAll();
         return ResponseEntity.status(HttpStatus.OK).body(categoryList);
     }
 
     @PostMapping("")
-    public ResponseEntity<Category> insert(@RequestBody @Valid Category category){
-        Category createdCategory = categoryService.insert(category);
+    public ResponseEntity<CategoryDto> insert(@RequestBody @Valid CategoryDto category){
+        CategoryDto createdCategory = categoryService.insert(category);
         return ResponseEntity.status(HttpStatus.CREATED).body(category);
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<Category> update(@PathVariable Long id, @RequestBody Category category){
-        Category updatedCategory = categoryService.update(id, category);
+    @PutMapping("")
+    public ResponseEntity<CategoryDto> update(@RequestBody CategoryDto category){
+        CategoryDto updatedCategory = categoryService.update(category);
         return ResponseEntity.status(HttpStatus.OK).body(updatedCategory);
     }
 

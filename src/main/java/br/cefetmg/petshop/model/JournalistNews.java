@@ -32,8 +32,9 @@ public class JournalistNews {
     @JsonIgnoreProperties("journalist")
     private News news;
 
+    /*
     @Enumerated(EnumType.STRING)
     private Papel papel;
 
-    private LocalDateTime contributionDate;
+    private LocalDateTime contributionDate;*/
 }

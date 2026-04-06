@@ -23,12 +23,12 @@ public class Journalist {
     private Long id;
 
     @Column(name = "name", length = 100, nullable = false, unique=false)
-    private String nome;
+    private String name;
 
     @Column(name="email", length=100, nullable = false, unique=false)
     private String email;
 
     @OneToMany(mappedBy="journalist")
     @JsonIgnore
-    private List<JournalistNews> alunoDisciplinas = new ArrayList<>();
+    private List<JournalistNews> journalistNews = new ArrayList<>();
 }

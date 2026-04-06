@@ -1,9 +1,8 @@
 package br.cefetmg.petshop.service;
 
-import br.cefetmg.petshop.model.Journalist;
-import br.cefetmg.petshop.model.JournalistNews;
-import br.cefetmg.petshop.model.JournalistNewsId;
-import br.cefetmg.petshop.model.News;
+import br.cefetmg.petshop.model.*;
+import br.cefetmg.petshop.model.dto.JournalistNewsDto;
+import br.cefetmg.petshop.model.dto.NewsDto;
 import br.cefetmg.petshop.repository.JournalistNewsRepository;
 import br.cefetmg.petshop.repository.NewsRepository;
 import jakarta.transaction.Transactional;
@@ -20,50 +19,78 @@ public class NewsService {
 
     private final NewsRepository newsRepository;
     private final JournalistNewsRepository journalistNewsRepository;
+    private final JournalistNewsService journalistNewsService;
     private final JournalistService journalistService;
     private final CategoryService categoryService;
 
-    public News findById(Long id){
+    private News findByIdNews(Long id){
         return newsRepository.findById(id).orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND, "Informação não encontrada."));
     }
 
-    public List<News> findAll(){
-        return newsRepository.findAll();
+    public NewsDto findById(Long id){
+        News news = findByIdNews(id);
+
+        return NewsDto.builder()
+                .id(news.getId())
+                .content(news.getContent())
+                .title(news.getTitle())
+                .categoryId(news.getCategory().getId())
+                .journalists(news.getJournalists().stream()
+                                .map(Journalist::getId)
+                                .toList()
+                )
+                .build();
+
     }
 
-    public News insert(News news){
+    public List<NewsDto> findAll(){
+        return newsRepository.findAll().stream()
+                .map(news -> NewsDto.builder()
+                        .id(news.getId())
+                        .content(news.getContent())
+                        .title(news.getTitle())
+                        .categoryId(news.getCategory().getId())
+                        .journalists(
+                                news.getJournalists().stream()
+                                        .map(Journalist::getId)
+                                        .toList()
+                        )
+                        .build()
+                )
+                .toList();
+    }
 
-        List<JournalistNews> relationsFromRequest = news.getJournalistNews();
+    public NewsDto insert(NewsDto newsDto){
+
+        News news = News.builder()
+                .title(newsDto.getTitle())
+                .content(newsDto.getContent())
+                .category(categoryService.findByIdCategory(newsDto.getCategoryId()))
+                .journalistNews(null)
+                .build();
+
+
+
+        //List<JournalistNews> relationsFromRequest = journalistNewsService.findJournalistsByNewsId(newsDto.getId());
 
         news.setId(null);
         news.setJournalistNews(null);
 
         News savedNews = newsRepository.save(news);
-
-        if(relationsFromRequest == null || relationsFromRequest.isEmpty()) return savedNews;
-
-        relationsFromRequest.forEach(relations->{
-            Long journalistId = relations.getJournalist().getId();
-            Journalist journalist = journalistService.findById(journalistId);
-
-            JournalistNewsId relationId = new JournalistNewsId(journalistId, savedNews.getId());
-            JournalistNews journalistNews = new JournalistNews(relationId, journalist, savedNews);
-
-            JournalistNews savedJournalistNews = journalistNewsRepository.save(journalistNews);
-        });
-
-        return savedNews;
+        newsDto.setId(savedNews.getId());
+        return newsDto;
     }
 
-    public News update(Long id, News news){
+    public NewsDto update(NewsDto newsDto){
 
-        News existingNews = this.findById(id);
+        News existingNews = this.findByIdNews(newsDto.getId());
 
-        existingNews.setTitle(news.getTitle());
-        existingNews.setCategory(news.getCategory());
-        existingNews.setContent(news.getContent());
+        existingNews.setTitle(newsDto.getTitle());
+        existingNews.setCategory(categoryService.findByIdCategory(newsDto.getCategoryId()));
+        existingNews.setContent(newsDto.getContent());
 
-        return newsRepository.save(existingNews);
+        newsRepository.save(existingNews);
+        return newsDto;
 
     }
 
@@ -76,8 +103,8 @@ public class NewsService {
 
     @Transactional
     public JournalistNews addJournalistNews(Long newsId, Long journalistId){
-        News news = this.findById(newsId);
-        Journalist journalist = journalistService.findById(journalistId);
+        News news = this.findByIdNews(newsId);
+        Journalist journalist = journalistService.findByIdJournalist(journalistId);
 
         JournalistNewsId relationId = new JournalistNewsId(journalistId, newsId);
         if(journalistNewsRepository.existsById(relationId)){

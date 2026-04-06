@@ -3,6 +3,7 @@ package br.cefetmg.petshop.controller;
 
 import br.cefetmg.petshop.model.JournalistNews;
 import br.cefetmg.petshop.model.News;
+import br.cefetmg.petshop.model.dto.NewsDto;
 import br.cefetmg.petshop.service.NewsService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -20,26 +21,26 @@ public class NewsController {
     private final NewsService newsService;
 
     @GetMapping("/{id}")
-    public ResponseEntity<News> findById(@PathVariable Long id) {
-        News news = newsService.findById(id);
+    public ResponseEntity<NewsDto> findById(@PathVariable Long id) {
+        NewsDto news = newsService.findById(id);
         return ResponseEntity.status(HttpStatus.OK).body(news);
     }
 
     @GetMapping("")
-    public ResponseEntity<List<News>> findAll() {
-        List<News> news = newsService.findAll();
+    public ResponseEntity<List<NewsDto>> findAll() {
+        List<NewsDto> news = newsService.findAll();
         return ResponseEntity.status(HttpStatus.OK).body(news);
     }
 
     @PostMapping("")
-    public ResponseEntity<News> insert(@RequestBody @Valid News news) {
-        News createdNews = newsService.insert(news);
+    public ResponseEntity<NewsDto> insert(@RequestBody @Valid NewsDto news) {
+        NewsDto createdNews = newsService.insert(news);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdNews);
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<News> update(@PathVariable Long id, @RequestBody News news) {
-        News updatedNews = newsService.update(id, news);
+    @PutMapping("")
+    public ResponseEntity<NewsDto> update(@RequestBody NewsDto news) {
+        NewsDto updatedNews = newsService.update(news);
         return ResponseEntity.status(HttpStatus.OK).body(updatedNews);
     }
 
