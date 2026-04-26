@@ -10,9 +10,12 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: create-drop   # create, create-drop, validate, none, update
+      ddl-auto: create-drop
     show-sql: true
     properties:
       hibernate:
         format_sql: true
-        #dialect: org.hibernate.dialect.MySQLDialect
+
+jwt:
+  secret: "h8u0LF4ASpPzo/MCQGOR1prOowgyWHUGEVcY5u1tozA9Fp2rpWYzUhZEU1Zt+hkvcpqtPk7Rk+Hpq/ksXVJv+w=="
+  expiration: 86400000

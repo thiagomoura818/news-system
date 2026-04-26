@@ -1,8 +1,7 @@
 package br.cefetmg.petshop.service;
 
 import br.cefetmg.petshop.model.Category;
-import br.cefetmg.petshop.model.Journalist;
-import br.cefetmg.petshop.model.dto.CategoryDto;
+import br.cefetmg.petshop.dto.CategoryDto;
 import br.cefetmg.petshop.repository.CategoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

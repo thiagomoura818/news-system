@@ -1,4 +1,4 @@
-package br.cefetmg.petshop.model.dto;
+package br.cefetmg.petshop.dto;
 
 import lombok.*;
 

@@ -2,10 +2,8 @@ package br.cefetmg.petshop.service;
 
 import java.util.List;
 
-import br.cefetmg.petshop.model.Category;
 import br.cefetmg.petshop.model.Journalist;
-import br.cefetmg.petshop.model.dto.CategoryDto;
-import br.cefetmg.petshop.model.dto.JournalistDto;
+import br.cefetmg.petshop.dto.JournalistDto;
 import br.cefetmg.petshop.repository.JournalistRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;

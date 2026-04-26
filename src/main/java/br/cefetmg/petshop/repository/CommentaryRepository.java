@@ -8,6 +8,11 @@ import org.springframework.data.repository.query.Param;
 import java.util.List;
 
 public interface CommentaryRepository extends JpaRepository<Commentary, Long> {
-    /*@Query("SELECT c FROM Commentary c WHERE c.news.id = :id")
-    List<Commentary> findCommentariesByNewsId(@Param("id") Long id);*/
+    List<Commentary> findCommentariesByNewsId(Long id);
+
+    @Query("SELECT c FROM commentary c WHERE c.approved = false")
+    List<Commentary> findNotApproved();
+
+    @Query("SELECT c FROM commentary c WHERE c.approved = true")
+    List<Commentary> findApproved();
 }

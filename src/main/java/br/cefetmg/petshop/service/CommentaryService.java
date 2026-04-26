@@ -1,7 +1,7 @@
 package br.cefetmg.petshop.service;
 
 import br.cefetmg.petshop.model.Commentary;
-import br.cefetmg.petshop.model.dto.CommentaryDto;
+import br.cefetmg.petshop.dto.CommentaryDto;
 import br.cefetmg.petshop.repository.CommentaryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -95,5 +95,44 @@ public class CommentaryService {
                 .approved(commentary.getApproved())
                 .name(commentary.getName()).build();
 
+    }
+
+    public List<CommentaryDto> findCommentariesByNewsId(Long id){
+        return commentaryRepository.findCommentariesByNewsId(id).stream().map(
+                commentary -> CommentaryDto.builder()
+                        .id(commentary.getId())
+                        .newsId(id)
+                        .name(commentary.getName())
+                        .email(commentary.getEmail())
+                        .message(commentary.getMessage())
+                        .approved(commentary.getApproved())
+                        .build()
+        ).toList();
+    }
+
+    public List<CommentaryDto> findApprovedCommentaries(){
+        return commentaryRepository.findApproved().stream().map(
+                commentary -> CommentaryDto.builder()
+                        .id(commentary.getId())
+                        .newsId(commentary.getId())
+                        .name(commentary.getName())
+                        .email(commentary.getEmail())
+                        .message(commentary.getMessage())
+                        .approved(commentary.getApproved())
+                        .build()
+        ).toList();
+    }
+
+    public List<CommentaryDto> findNotApprovedCommentaries(){
+        return commentaryRepository.findNotApproved().stream().map(
+                commentary -> CommentaryDto.builder()
+                        .id(commentary.getId())
+                        .newsId(commentary.getId())
+                        .name(commentary.getName())
+                        .email(commentary.getEmail())
+                        .message(commentary.getMessage())
+                        .approved(commentary.getApproved())
+                        .build()
+        ).toList();
     }
 }

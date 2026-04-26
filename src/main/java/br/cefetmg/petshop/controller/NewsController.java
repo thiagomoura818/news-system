@@ -2,8 +2,7 @@ package br.cefetmg.petshop.controller;
 
 
 import br.cefetmg.petshop.model.JournalistNews;
-import br.cefetmg.petshop.model.News;
-import br.cefetmg.petshop.model.dto.NewsDto;
+import br.cefetmg.petshop.dto.NewsDto;
 import br.cefetmg.petshop.service.NewsService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

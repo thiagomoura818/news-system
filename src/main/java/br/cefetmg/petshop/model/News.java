@@ -9,6 +9,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -37,10 +38,13 @@ public class News {
     @Lob
     private String content;
 
-    /*
-    @Temporal(TemporalType.TIME)
-    private Date publicationTime;
-    */
+    private LocalDateTime createdAt;
+
+    private LocalDateTime updatedAt;
+
+    private LocalDateTime publicatedAt;
+
+    private Boolean publicated;
 
     @JsonIgnoreProperties("disciplina")
     public List<Journalist> getJournalists() {

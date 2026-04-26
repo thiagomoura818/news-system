@@ -1,6 +1,6 @@
 package br.cefetmg.petshop.controller;
 
-import br.cefetmg.petshop.model.dto.CommentaryDto;
+import br.cefetmg.petshop.dto.CommentaryDto;
 import br.cefetmg.petshop.service.CommentaryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -43,6 +43,23 @@ public class CommentaryController {
     @PutMapping("/disapprove/{id}")
     public ResponseEntity<CommentaryDto> disapprove(@PathVariable Long id){
         CommentaryDto commentary = commentaryService.disapproveCommentary(id);
+        return ResponseEntity.status(HttpStatus.OK).body(commentary);
+    }
+
+    @GetMapping("/news/{id}")
+    public ResponseEntity<List<CommentaryDto>> findCommentariesByNewsId(@PathVariable Long id){
+        List<CommentaryDto> commentary = commentaryService.findCommentariesByNewsId(id);
+        return ResponseEntity.status(HttpStatus.OK).body(commentary);
+    }
+
+    @GetMapping("/approved")
+    public ResponseEntity<List<CommentaryDto>> findApprovedCommentaries(){
+        List<CommentaryDto> commentary = commentaryService.findApprovedCommentaries();
+        return ResponseEntity.status(HttpStatus.OK).body(commentary);
+    }
+    @GetMapping("/disapproved")
+    public ResponseEntity<List<CommentaryDto>> findNotApprovedCommentaries(){
+        List<CommentaryDto> commentary = commentaryService.findNotApprovedCommentaries();
         return ResponseEntity.status(HttpStatus.OK).body(commentary);
     }
 }

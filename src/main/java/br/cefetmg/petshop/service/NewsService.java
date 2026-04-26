@@ -1,8 +1,7 @@
 package br.cefetmg.petshop.service;
 
 import br.cefetmg.petshop.model.*;
-import br.cefetmg.petshop.model.dto.JournalistNewsDto;
-import br.cefetmg.petshop.model.dto.NewsDto;
+import br.cefetmg.petshop.dto.NewsDto;
 import br.cefetmg.petshop.repository.JournalistNewsRepository;
 import br.cefetmg.petshop.repository.NewsRepository;
 import jakarta.transaction.Transactional;
@@ -11,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -32,10 +32,14 @@ public class NewsService {
 
         return NewsDto.builder()
                 .id(news.getId())
-                .content(news.getContent())
                 .title(news.getTitle())
+                .content(news.getContent())
+                .createdAt(news.getCreatedAt())
+                .updatedAt(news.getUpdatedAt())
+                .publicatedAt(news.getPublicatedAt())
                 .categoryId(news.getCategory().getId())
-                .journalists(news.getJournalists().stream()
+                .journalists(
+                        news.getJournalists().stream()
                                 .map(Journalist::getId)
                                 .toList()
                 )
@@ -46,16 +50,19 @@ public class NewsService {
     public List<NewsDto> findAll(){
         return newsRepository.findAll().stream()
                 .map(news -> NewsDto.builder()
-                        .id(news.getId())
-                        .content(news.getContent())
-                        .title(news.getTitle())
-                        .categoryId(news.getCategory().getId())
-                        .journalists(
-                                news.getJournalists().stream()
-                                        .map(Journalist::getId)
-                                        .toList()
-                        )
-                        .build()
+                .id(news.getId())
+                .title(news.getTitle())
+                .content(news.getContent())
+                .createdAt(news.getCreatedAt())
+                .updatedAt(news.getUpdatedAt())
+                .publicatedAt(news.getPublicatedAt())
+                .categoryId(news.getCategory().getId())
+                .journalists(
+                        news.getJournalists().stream()
+                                .map(Journalist::getId)
+                                .toList()
+                )
+                .build()
                 )
                 .toList();
     }
@@ -66,19 +73,40 @@ public class NewsService {
                 .title(newsDto.getTitle())
                 .content(newsDto.getContent())
                 .category(categoryService.findByIdCategory(newsDto.getCategoryId()))
+                .createdAt(LocalDateTime.now())
+                .updatedAt(LocalDateTime.now())
                 .journalistNews(null)
                 .build();
-
-
-
-        //List<JournalistNews> relationsFromRequest = journalistNewsService.findJournalistsByNewsId(newsDto.getId());
-
-        news.setId(null);
-        news.setJournalistNews(null);
 
         News savedNews = newsRepository.save(news);
         newsDto.setId(savedNews.getId());
         return newsDto;
+    }
+
+    public NewsDto publicate(Long id){
+        News news = findByIdNews(id);
+
+        if(news.getPublicated())
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+
+        news.setPublicated(true);
+        news.setPublicatedAt(LocalDateTime.now());
+        news.setUpdatedAt(news.getPublicatedAt());
+
+        return NewsDto.builder()
+                .id(news.getId())
+                .title(news.getTitle())
+                .content(news.getContent())
+                .createdAt(news.getCreatedAt())
+                .updatedAt(news.getUpdatedAt())
+                .publicatedAt(news.getPublicatedAt())
+                .categoryId(news.getCategory().getId())
+                .journalists(
+                        news.getJournalists().stream()
+                                .map(Journalist::getId)
+                                .toList()
+                )
+                .build();
     }
 
     public NewsDto update(NewsDto newsDto){
@@ -88,6 +116,7 @@ public class NewsService {
         existingNews.setTitle(newsDto.getTitle());
         existingNews.setCategory(categoryService.findByIdCategory(newsDto.getCategoryId()));
         existingNews.setContent(newsDto.getContent());
+        existingNews.setUpdatedAt(LocalDateTime.now());
 
         newsRepository.save(existingNews);
         return newsDto;
