@@ -11,7 +11,6 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 @Data
@@ -33,6 +32,7 @@ public class News {
 
     @OneToMany(mappedBy="news")
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @Builder.Default
     private List<JournalistNews> journalistNews = new ArrayList<>();
 
     @Lob
@@ -44,7 +44,8 @@ public class News {
 
     private LocalDateTime publicatedAt;
 
-    private Boolean publicated;
+    @Builder.Default
+    private Boolean publicated = false;
 
     @JsonIgnoreProperties("disciplina")
     public List<Journalist> getJournalists() {

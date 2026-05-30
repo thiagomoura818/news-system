@@ -50,14 +50,19 @@ public class NewsController {
     }
 
     @PostMapping("/{newsId}/journalists/{journalistId}")
-    public ResponseEntity<JournalistNews> addAlunoToDisciplina(@PathVariable Long newsId, @PathVariable Long journalistId) {
+    public ResponseEntity<JournalistNews> addJournalistNews(@PathVariable Long newsId, @PathVariable Long journalistId) {
         JournalistNews journalistNews = newsService.addJournalistNews(newsId, journalistId);
         return ResponseEntity.status(HttpStatus.CREATED).body(journalistNews);
     }
 
     @DeleteMapping("/{newsId}/journalists/{journalistId}")
-    public ResponseEntity<Void> removeAlunoFromDisciplina(@PathVariable Long newsId, @PathVariable Long journalistId) {
+    public ResponseEntity<Void> removeJournalistFromNews(@PathVariable Long newsId, @PathVariable Long journalistId) {
         newsService.removeJournalistFromNews(newsId, journalistId);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+    }
+
+    @PutMapping("/publicate/{id}")
+    public ResponseEntity<NewsDto> publicate(@PathVariable Long id){
+        return ResponseEntity.status(HttpStatus.OK).body(newsService.publicate(id));
     }
 }

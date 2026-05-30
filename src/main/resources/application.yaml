@@ -10,12 +10,13 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: create-drop
+      ddl-auto: update
     show-sql: true
     properties:
       hibernate:
         format_sql: true
 
-jwt:
-  secret: "h8u0LF4ASpPzo/MCQGOR1prOowgyWHUGEVcY5u1tozA9Fp2rpWYzUhZEU1Zt+hkvcpqtPk7Rk+Hpq/ksXVJv+w=="
-  expiration: 86400000
+api:
+  security:
+    token:
+      secret: ${SECURITY_TOKEN_KEY:segredo}

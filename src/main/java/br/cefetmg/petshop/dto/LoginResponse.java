@@ -1,17 +1,17 @@
 package br.cefetmg.petshop.dto;
 
+import br.cefetmg.petshop.model.security.Token;
+import br.cefetmg.petshop.model.security.Usuario;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data
-@Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class LoginDto {
-
-    private String login;
-    private String password;
-
+@Builder
+public class LoginResponse {
+    private Token token;
+    private Usuario usuario;
 }

@@ -27,7 +27,7 @@ public class CommentaryService {
         return CommentaryDto.builder()
                 .id(commentary.getId())
                 .email(commentary.getEmail())
-                .newsId(commentary.getId())
+                .newsId(commentary.getNews().getId())
                 .message(commentary.getMessage())
                 .approved(commentary.getApproved())
                 .name(commentary.getName()).build();
@@ -64,15 +64,15 @@ public class CommentaryService {
     public CommentaryDto approveCommentary(Long id){
         Commentary commentary = findByIdCommentary(id);
 
-        if(commentary.getApproved()) {
-            throw new IllegalArgumentException("O comentário já está aprovado.");
+        if(Boolean.TRUE.equals(commentary.getApproved())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "O comentário já está aprovado.");
         }
         commentary.setApproved(true);
         commentaryRepository.save(commentary);
         return CommentaryDto.builder()
                 .id(commentary.getId())
                 .email(commentary.getEmail())
-                .newsId(commentary.getId())
+                .newsId(commentary.getNews().getId())
                 .message(commentary.getMessage())
                 .approved(commentary.getApproved())
                 .name(commentary.getName()).build();
@@ -82,15 +82,15 @@ public class CommentaryService {
     public CommentaryDto disapproveCommentary(Long id){
         Commentary commentary = findByIdCommentary(id);
 
-        if(commentary.getApproved()) {
-            throw new IllegalArgumentException("O comentário não está aprovado");
+        if(Boolean.FALSE.equals(commentary.getApproved())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "O comentário não está aprovado");
         }
         commentary.setApproved(false);
         commentaryRepository.save(commentary);
         return CommentaryDto.builder()
                 .id(commentary.getId())
                 .email(commentary.getEmail())
-                .newsId(commentary.getId())
+                .newsId(commentary.getNews().getId())
                 .message(commentary.getMessage())
                 .approved(commentary.getApproved())
                 .name(commentary.getName()).build();
@@ -114,7 +114,7 @@ public class CommentaryService {
         return commentaryRepository.findApproved().stream().map(
                 commentary -> CommentaryDto.builder()
                         .id(commentary.getId())
-                        .newsId(commentary.getId())
+                        .newsId(commentary.getNews().getId())
                         .name(commentary.getName())
                         .email(commentary.getEmail())
                         .message(commentary.getMessage())
@@ -127,7 +127,7 @@ public class CommentaryService {
         return commentaryRepository.findNotApproved().stream().map(
                 commentary -> CommentaryDto.builder()
                         .id(commentary.getId())
-                        .newsId(commentary.getId())
+                        .newsId(commentary.getNews().getId())
                         .name(commentary.getName())
                         .email(commentary.getEmail())
                         .message(commentary.getMessage())

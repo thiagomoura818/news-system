@@ -2,6 +2,7 @@ package br.cefetmg.petshop.controller;
 
 import br.cefetmg.petshop.dto.CommentaryDto;
 import br.cefetmg.petshop.service.CommentaryService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -29,7 +30,7 @@ public class CommentaryController {
     }
 
     @PostMapping("")
-    public ResponseEntity<CommentaryDto> insert(@RequestBody CommentaryDto commentaryDto){
+    public ResponseEntity<CommentaryDto> insert(@RequestBody @Valid CommentaryDto commentaryDto){
         CommentaryDto createdCommentary = commentaryService.insert(commentaryDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdCommentary);
     }

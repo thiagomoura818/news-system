@@ -19,7 +19,6 @@ public class NewsService {
 
     private final NewsRepository newsRepository;
     private final JournalistNewsRepository journalistNewsRepository;
-    private final JournalistNewsService journalistNewsService;
     private final JournalistService journalistService;
     private final CategoryService categoryService;
 
@@ -75,7 +74,7 @@ public class NewsService {
                 .category(categoryService.findByIdCategory(newsDto.getCategoryId()))
                 .createdAt(LocalDateTime.now())
                 .updatedAt(LocalDateTime.now())
-                .journalistNews(null)
+                .publicated(false)
                 .build();
 
         News savedNews = newsRepository.save(news);
@@ -83,15 +82,18 @@ public class NewsService {
         return newsDto;
     }
 
+    @Transactional
     public NewsDto publicate(Long id){
         News news = findByIdNews(id);
 
-        if(news.getPublicated())
+        if(Boolean.TRUE.equals(news.getPublicated()))
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
 
         news.setPublicated(true);
         news.setPublicatedAt(LocalDateTime.now());
         news.setUpdatedAt(news.getPublicatedAt());
+
+        newsRepository.save(news);
 
         return NewsDto.builder()
                 .id(news.getId())

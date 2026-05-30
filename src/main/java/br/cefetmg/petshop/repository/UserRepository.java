@@ -1,11 +1,11 @@
 package br.cefetmg.petshop.repository;
 
-import br.cefetmg.petshop.model.User;
+import br.cefetmg.petshop.model.security.Usuario;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
 
-public interface UserRepository extends JpaRepository<User, Long> {
-    Optional<User> findByLogin(String login);
+public interface UserRepository extends JpaRepository<Usuario, Long> {
+    Optional<Usuario> findByLogin(String login);
     boolean existsByLogin(String login);
 }
